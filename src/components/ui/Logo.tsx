@@ -1,9 +1,6 @@
-import { site } from "@/lib/site";
-
 /**
- * RR Garden monogram, redrawn as SVG from the supplied logo so it can
- * render in brand green on light grounds or in white over photography.
- * Original artwork: /public/brand/rr-garden-logo.jpg
+ * RR Garden "Open A" (Concept 04) wordmark lockup:
+ * thin geometric "RR | GARDEN" with a vertical gold divider and subtitle.
  */
 export function LogoMark({
   size = 28,
@@ -12,23 +9,20 @@ export function LogoMark({
   size?: number;
   tone?: "brand" | "light" | "current";
 }) {
-  const body = tone === "brand" ? "var(--color-forest)" : "currentColor";
+  const text = tone === "brand" ? "text-forest" : "text-current";
   return (
-    <svg width={size} height={(size * 261) / 322} viewBox="104 104 322 261" aria-hidden="true">
-      <path
-        fill={body}
-        fillRule="evenodd"
-        d="M104 104H365a42 42 0 0 1 42 42V266H328L426 365H362L276 277V365H232L146 277V365H104Z
-           M146 146H234V224H146Z
-           M276 146H365V224H276Z
-           M198 266H234V303Z"
-      />
-      <rect x="291" y="160" width="60" height="50" fill="var(--color-gold)" />
-    </svg>
+    <span
+      className={`font-display inline-flex items-center leading-none font-light tracking-[0.2em] uppercase ${text}`}
+      style={{ fontSize: size * 0.72 }}
+      aria-hidden="true"
+    >
+      <span>RR</span>
+      <span className="bg-gold ml-2 inline-block h-[1.05em] w-[1.5px]" />
+    </span>
   );
 }
 
-/** Lockup: monogram + "JS GROUPS | RR GARDEN". */
+/** Lockup: Concept 04 ("Open A") — "RR | GARDEN" with subtitle. */
 export function Logo({
   tone = "brand",
   className = "",
@@ -36,19 +30,38 @@ export function Logo({
 }: {
   tone?: "brand" | "light" | "current";
   className?: string;
-  /** Hide the "JS GROUPS |" prefix on very small screens. */
+  /** Tighten spacing on very small screens in the top navbar. */
   compact?: boolean;
 }) {
-  const strong = tone === "brand" ? "text-forest" : "text-current";
+  const text = tone === "brand" ? "text-ink" : "text-current";
+  const sub = tone === "brand" ? "text-ink/70" : "text-current opacity-75";
+
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <LogoMark tone={tone} />
-      <span className="font-display flex items-center gap-2 text-[15px] leading-none tracking-[0.04em] uppercase sm:text-[16px]">
-        <span className={`${compact ? "hidden sm:inline" : ""} font-medium opacity-75`}>
-          {site.developer}
-        </span>
-        <span className={`${compact ? "hidden sm:inline" : ""} h-3.5 w-px bg-current opacity-40`} aria-hidden="true" />
-        <span className={`font-semibold ${strong}`}>{site.name}</span>
+    <span className={`inline-flex flex-col items-start select-none ${text} ${className}`}>
+      <span
+        className={`font-display flex items-center leading-none font-normal uppercase ${
+          compact
+            ? "text-[17px] tracking-[0.2em] sm:text-[20px] sm:tracking-[0.24em]"
+            : "text-[20px] tracking-[0.24em] sm:text-[22px]"
+        }`}
+      >
+        <span>RR</span>
+        <span
+          className={`bg-gold inline-block h-[1.05em] w-[1.5px] shrink-0 ${
+            compact ? "mx-2 sm:mx-2.5" : "mx-2.5"
+          }`}
+          aria-hidden="true"
+        />
+        <span>GARDEN</span>
+      </span>
+      <span
+        className={`font-sans mt-1.5 leading-none font-medium uppercase ${sub} ${
+          compact
+            ? "hidden text-[8.5px] tracking-[0.34em] sm:block"
+            : "text-[8.5px] tracking-[0.34em] sm:text-[9px]"
+        }`}
+      >
+        Premium Plots
       </span>
     </span>
   );
