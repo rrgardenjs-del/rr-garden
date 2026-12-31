@@ -6,7 +6,7 @@ export const site = {
   tagline: "Your dream home deserves better land.",
   description:
     "RR Garden by JS Groups — an exclusive residential plot development featuring just 11 plots on Mangalam Road, Tiruppur.",
-  url: "https://rr-garden-cd8e.vercel.app", // update if a custom domain is added
+  url: "https://rrgarden.in",
   year: 2026,
 
   // Contact
