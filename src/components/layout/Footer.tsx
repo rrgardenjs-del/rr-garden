@@ -122,7 +122,7 @@ export function Footer() {
         </div>
 
         <div className="px-gutter text-ivory/45 flex flex-col gap-3 py-6 text-[12px] md:flex-row md:items-center md:justify-between">
-          <p>© {site.year} {site.developer}. All Rights Reserved.</p>
+          <p>© {site.year} pixoda.co. All Rights Reserved.</p>
           <p className="flex gap-3">
             <Link href="/privacy-policy" className="hover:text-ivory transition-colors">
               Privacy Policy

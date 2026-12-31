@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter, Inter_Tight, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Nav } from "@/components/layout/Nav";
@@ -15,6 +15,8 @@ const display = Inter_Tight({
   weight: ["400", "500", "600"],
   display: "swap",
 });
+
+const logo = Montserrat({ subsets: ["latin"], variable: "--font-logo", weight: "500", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${body.variable} ${display.variable}`}>
+    <html lang="en-IN" className={`${body.variable} ${display.variable} ${logo.variable}`}>
       <body className="antialiased">
         <SmoothScroll>
           <Nav />
