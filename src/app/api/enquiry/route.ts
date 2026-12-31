@@ -6,7 +6,8 @@ import { validateEnquiry, type Enquiry } from "@/lib/enquiry";
  *
  * Validates with the same rules as the form, then delivers the lead.
  * Delivery: if ENQUIRY_WEBHOOK_URL is set, the enquiry is POSTed there as
- * JSON (works with Zapier/Make/Google Sheets/CRM webhooks). Without it,
+ * JSON and must answer { "ok": true }. It is the Google Sheet web app in
+ * docs/enquiry-sheet.gs. Without it,
  * development logs the enquiry and succeeds; production refuses with 503
  * rather than pretending a lead was received.
  */
@@ -43,6 +44,9 @@ export async function POST(req: Request) {
         body: JSON.stringify(enquiry),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      // Apps Script answers 200 even when it fails, so trust only its { ok: true }.
+      const result = await res.json();
+      if (result?.ok !== true) throw new Error("Webhook did not confirm the enquiry");
       return NextResponse.json({ ok: true });
     } catch (err) {
       console.error("[enquiry] delivery failed", err);
